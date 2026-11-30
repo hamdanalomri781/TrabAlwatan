@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b09">
+  <meta name="theme-color" content="#000000">
   <title>صوت وطن | حكاية سوريا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -12,16 +12,44 @@
 </head>
 <body>
 
+  <!-- المشهد السينمائي الافتتاحي -->
   <div class="intro-screen" id="intro">
+    <div class="cinema-grain"></div>
+    <div class="intro-vignette"></div>
+
+    <div class="broadcast-label">
+      <span class="live-dot"></span>
+      بث من دمشق
+    </div>
+
     <div class="intro-content">
       <span class="location">DAMASCUS · SYRIA</span>
-      <h1>06:18</h1>
-      <p>بتوقيت دمشق</p>
-      <div class="line"></div>
-      <h2>هناك لحظات لا ينساها التاريخ</h2>
-      <button id="startButton">ابدأ الحكاية <span>←</span></button>
+
+      <h1 class="intro-time">06:18</h1>
+
+      <p class="time-caption">بتوقيت دمشق</p>
+
+      <div class="intro-divider"></div>
+
+      <h2 class="intro-headline">
+        هنا دمشق...
+        <br>
+        هنا تبدأ الحكاية
+      </h2>
+
+      <p class="intro-subtitle">
+        بعض اللحظات لا يصنعها الزمن، بل يصنعها التاريخ
+      </p>
+
+      <button id="startButton">
+        شاهد البداية <span>←</span>
+      </button>
     </div>
-    <div class="intro-footer">صوت وطن · حكاية لا تنتهي</div>
+
+    <div class="intro-bottom">
+      <span>صوت وطن</span>
+      <span>حكاية سوريا</span>
+    </div>
   </div>
 
   <main id="mainContent" class="hidden">
