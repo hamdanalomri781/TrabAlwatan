@@ -8,17 +8,26 @@ startButton.addEventListener("click", async () => {
   startButton.disabled = true;
   startButton.textContent = "تبدأ الحكاية...";
 
+  intro.classList.add("cinema-start");
+
+  const finishIntro = () => {
+    intro.classList.add("hidden");
+    mainContent.classList.remove("hidden");
+    mainContent.classList.add("cinema-reveal");
+    window.scrollTo(0, 0);
+  };
+
+  introAudio.addEventListener("ended", finishIntro, { once: true });
+
   try {
     await introAudio.play();
   } catch (error) {
     console.log("تعذر تشغيل الصوت:", error);
+    finishIntro();
   }
-
-  intro.classList.add("hidden");
-  mainContent.classList.remove("hidden");
-  window.scrollTo(0, 0);
 });
 
+// الأمنيات
 const wishButton = document.getElementById("wishButton");
 const wishInput = document.getElementById("wish");
 const wishMessage = document.getElementById("wishMessage");
@@ -37,6 +46,7 @@ wishButton.addEventListener("click", () => {
   wishInput.value = "";
 });
 
+// ظهور الأقسام تدريجياً
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
