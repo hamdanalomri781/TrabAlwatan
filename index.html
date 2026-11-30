@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b09">
+  <title>صوت وطن | حكاية سوريا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="intro-screen" id="intro">
+    <div class="intro-content">
+      <span class="location">DAMASCUS · SYRIA</span>
+      <h1>06:18</h1>
+      <p>بتوقيت دمشق</p>
+      <div class="line"></div>
+      <h2>هناك لحظات لا ينساها التاريخ</h2>
+      <button id="startButton">ابدأ الحكاية <span>←</span></button>
+    </div>
+    <div class="intro-footer">صوت وطن · حكاية لا تنتهي</div>
+  </div>
+
+  <main id="mainContent" class="hidden">
+    <header>
+      <div class="logo">صوت وطن <span>🇸🇾</span></div>
+      <span class="header-label">حكاية سوريا</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow">إلى وطنٍ يسكن القلوب</span>
+        <h1>سوريا...</h1>
+        <h2>حكاية وطن لم تنتهِ</h2>
+        <p>من ذاكرة الأمس، إلى أمل الغد.</p>
+        <a href="#story">اكتشف الحكاية ↓</a>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <span class="section-label">01 — الحكاية</span>
+      <h2>ليست مجرد أرض</h2>
+      <p>
+        سوريا حكاية بيوت وأزقة ووجوه وذكريات،
+        وطن يحمل في ذاكرته حكايات أبنائه
+        ويحلم بمستقبل يليق بهم.
+      </p>
+    </section>
+
+    <section class="cities">
+      <span class="section-label">02 — المدن</span>
+      <h2>مدن تسكن الذاكرة</h2>
+      <div class="city-list">
+        <div>دمشق <span>مدينة الياسمين</span></div>
+        <div>حلب <span>عراقة التاريخ</span></div>
+        <div>حمص <span>قلب سوريا</span></div>
+        <div>حماة <span>صوت النواعير</span></div>
+      </div>
+    </section>
+
+    <section class="wishes">
+      <span class="section-label">03 — أمنياتنا</span>
+      <h2>ماذا تتمنى لسوريا؟</h2>
+      <p>اكتب أمنيتك لهذا الوطن</p>
+      <textarea id="wish" placeholder="أتمنى لسوريا..."></textarea>
+      <button id="wishButton">اكتب أمنيتك</button>
+      <p id="wishMessage"></p>
+    </section>
+
+    <footer>
+      <h2>لسوريا السلام والأمان</h2>
+      <p>صوت وطن — حكاية لا تنتهي 🇸🇾</p>
+    </footer>
+  </main>
+
+  <audio id="introAudio" src="intro.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
