@@ -1,0 +1,288 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080b09;
+  color: #f4efe5;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.intro-screen {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #18251c, #080b09 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 25px;
+}
+
+.intro-content {
+  animation: appear 2s ease both;
+}
+
+.location {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #b7a77d;
+}
+
+.intro-content h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(90px, 22vw, 160px);
+  font-weight: 400;
+  color: #fff5df;
+  direction: ltr;
+}
+
+.intro-content > p {
+  color: #b7a77d;
+  letter-spacing: 3px;
+}
+
+.line {
+  width: 75px;
+  height: 1px;
+  background: #b7a77d;
+  margin: 35px auto;
+}
+
+.intro-content h2 {
+  font-family: 'Amiri', serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 35px;
+}
+
+button {
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+}
+
+.intro-content button {
+  background: transparent;
+  border: 1px solid #b7a77d;
+  color: white;
+  padding: 12px 32px;
+  font-size: 15px;
+  transition: .4s;
+}
+
+.intro-content button:hover {
+  background: #b7a77d;
+  color: #080b09;
+}
+
+.intro-footer {
+  position: absolute;
+  bottom: 25px;
+  color: #807b70;
+  font-size: 11px;
+}
+
+header {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0b100d;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.header-label,
+.section-label {
+  color: #b7a77d;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    linear-gradient(#080b0988, #080b09bb),
+    url('https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1800&q=85')
+    center / cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.eyebrow {
+  color: #c3ad79;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(75px, 16vw, 145px);
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.hero h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 400;
+}
+
+.hero p {
+  color: #c4c0b6;
+  margin: 22px 0 35px;
+}
+
+.hero a {
+  color: #d7c49b;
+  text-decoration: none;
+  border-bottom: 1px solid;
+  padding-bottom: 8px;
+}
+
+.story,
+.cities,
+.wishes {
+  padding: 100px 9%;
+  text-align: center;
+}
+
+.story h2,
+.cities h2,
+.wishes h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(35px, 7vw, 60px);
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.story p,
+.wishes > p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 2.5;
+  color: #b8b5ac;
+}
+
+.cities {
+  background: #101712;
+}
+
+.city-list {
+  max-width: 750px;
+  margin: 45px auto 0;
+  text-align: right;
+}
+
+.city-list div {
+  padding: 23px 15px;
+  border-bottom: 1px solid #ffffff18;
+  font-family: 'Amiri', serif;
+  font-size: 30px;
+  display: flex;
+  justify-content: space-between;
+  transition: .3s;
+}
+
+.city-list div:hover {
+  padding-right: 28px;
+  color: #d7c49b;
+}
+
+.city-list span {
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  color: #a69b83;
+}
+
+.wishes textarea {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  min-height: 140px;
+  margin: 30px auto 15px;
+  padding: 18px;
+  background: #101712;
+  border: 1px solid #4d594e;
+  color: white;
+  font: inherit;
+}
+
+.wishes button {
+  padding: 12px 35px;
+  background: #c3ad79;
+  border: 0;
+  color: #111;
+  font-weight: 700;
+}
+
+#wishMessage {
+  margin-top: 20px;
+  color: #c3ad79;
+}
+
+footer {
+  padding: 65px 20px;
+  text-align: center;
+  background: #050705;
+}
+
+footer h2 {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+footer p {
+  color: #89877e;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .story, .cities, .wishes {
+    padding: 75px 7%;
+  }
+
+  .city-list div {
+    font-size: 24px;
+  }
+
+  .city-list span {
+    font-size: 10px;
+  }
+}
