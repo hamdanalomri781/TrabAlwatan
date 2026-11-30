@@ -10,7 +10,7 @@ html {
 }
 
 body {
-  background: #080b09;
+  background: #050605;
   color: #f4efe5;
   font-family: 'Cairo', sans-serif;
   overflow-x: hidden;
@@ -20,81 +20,181 @@ body {
   display: none !important;
 }
 
+/* شاشة البداية السينمائية */
 .intro-screen {
   min-height: 100vh;
-  background: radial-gradient(ellipse at center, #18251c, #080b09 70%);
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at center, #182019 0%, #090c09 55%, #000 100%);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   position: relative;
+  overflow: hidden;
   padding: 25px;
+  isolation: isolate;
+}
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c3ad7910,
+    transparent
+  );
+  animation: lightSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse,
+    transparent 25%,
+    #00000070 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cinema-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: .12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  animation: grainMove .2s steps(2) infinite;
+}
+
+.broadcast-label {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #d7c49b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: #b53c32;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #b53c32;
+  animation: livePulse 1.5s infinite;
 }
 
 .intro-content {
-  animation: appear 2s ease both;
+  width: 100%;
+  max-width: 850px;
+  position: relative;
+  animation: cinematicAppear 2.2s ease both;
 }
 
 .location {
   font-size: 11px;
-  letter-spacing: 5px;
+  letter-spacing: 6px;
   color: #b7a77d;
+  display: block;
+  margin-bottom: 12px;
 }
 
-.intro-content h1 {
+.intro-time {
   font-family: 'Amiri', serif;
-  font-size: clamp(90px, 22vw, 160px);
+  font-size: clamp(100px, 25vw, 190px);
   font-weight: 400;
-  color: #fff5df;
+  line-height: 1.1;
+  color: #fff7e7;
   direction: ltr;
+  text-shadow: 0 0 45px #d5bc8240;
+  animation: timeGlow 4s ease-in-out infinite;
 }
 
-.intro-content > p {
+.time-caption {
   color: #b7a77d;
-  letter-spacing: 3px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-top: 5px;
 }
 
-.line {
-  width: 75px;
+.intro-divider {
+  width: 90px;
   height: 1px;
-  background: #b7a77d;
-  margin: 35px auto;
+  background: linear-gradient(90deg, transparent, #c3ad79, transparent);
+  margin: 38px auto;
+  animation: dividerGrow 2s ease both;
 }
 
-.intro-content h2 {
+.intro-headline {
   font-family: 'Amiri', serif;
-  font-size: 30px;
+  font-size: clamp(35px, 7vw, 58px);
+  line-height: 1.6;
   font-weight: 400;
-  margin-bottom: 35px;
+  color: #f5eddf;
+  animation: cinematicAppear 2.8s ease both;
 }
 
-button {
-  font-family: 'Cairo', sans-serif;
-  cursor: pointer;
+.intro-subtitle {
+  color: #a9a397;
+  font-size: 13px;
+  margin-top: 15px;
+  letter-spacing: 1px;
 }
 
 .intro-content button {
+  margin-top: 38px;
   background: transparent;
   border: 1px solid #b7a77d;
-  color: white;
-  padding: 12px 32px;
-  font-size: 15px;
-  transition: .4s;
+  color: #fff;
+  padding: 13px 35px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .5s;
+  letter-spacing: 1px;
 }
 
 .intro-content button:hover {
-  background: #b7a77d;
+  background: #c3ad79;
   color: #080b09;
+  box-shadow: 0 0 35px #c3ad7940;
+  transform: translateY(-3px);
 }
 
-.intro-footer {
+.intro-content button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.intro-bottom {
   position: absolute;
-  bottom: 25px;
-  color: #807b70;
+  bottom: 28px;
+  left: 35px;
+  right: 35px;
+  display: flex;
+  justify-content: space-between;
+  color: #77766d;
   font-size: 11px;
+  letter-spacing: 2px;
 }
 
+.cinema-start {
+  animation: cinemaFade 1.8s ease forwards;
+}
+
+.cinema-reveal {
+  animation: cinematicAppear 1.8s ease both;
+}
+
+/* بقية الموقع */
 header {
   height: 75px;
   padding: 0 8%;
@@ -237,6 +337,7 @@ header {
   border: 0;
   color: #111;
   font-weight: 700;
+  cursor: pointer;
 }
 
 #wishMessage {
@@ -262,18 +363,64 @@ footer p {
   font-size: 12px;
 }
 
-@keyframes appear {
+/* الحركات */
+@keyframes cinematicAppear {
   from {
     opacity: 0;
     transform: translateY(25px);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 
+@keyframes cinemaFade {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(12px);
+    visibility: hidden;
+  }
+}
+
+@keyframes lightSweep {
+  0%, 100% { transform: translateX(-60%); }
+  50% { transform: translateX(60%); }
+}
+
+@keyframes grainMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-3%, 2%); }
+}
+
+@keyframes livePulse {
+  50% { opacity: .3; }
+}
+
+@keyframes timeGlow {
+  50% { text-shadow: 0 0 65px #d5bc8270; }
+}
+
+@keyframes dividerGrow {
+  from { width: 0; }
+  to { width: 90px; }
+}
+
 @media (max-width: 600px) {
+  .broadcast-label {
+    top: 22px;
+    right: 20px;
+  }
+
+  .intro-bottom {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+
   .story, .cities, .wishes {
     padding: 75px 7%;
   }
